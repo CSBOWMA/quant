@@ -1,0 +1,10 @@
+#environment
+**/.env
+
+#compiled code
+build/
+
+
+#compile commands
+**/compile_commands.json
+
