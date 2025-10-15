@@ -1,0 +1,39 @@
+#ifndef MARKET_DATA_H
+#define MARKET_DATA_H
+#include <cstdint>
+#include <chrono>
+#include <string>
+#include <string>
+
+class MarketData {
+
+    private:
+        const uint_fast32_t tradeCount; //number of trades
+        const uint_fast32_t volume; //amount of asset exchanged
+        //average price for a period weighted by volume
+        const float volumeWeightedAveragePrice;
+        const float open; //value at start of window
+        const float close; //value at end of window
+        const float high; //highest value in window
+        const float low; //lowest value in window
+        const float average; //average price
+        //the unix time stamp marking the start of the window, in milliseconds
+        std::chrono::milliseconds timestamp;  
+        std::chrono::milliseconds window; //the size of the window in milliseconds
+                                          
+    public:
+        MarketData(
+                uint_fast32_t tradeCount, 
+                uint_fast32_t volume,
+                float volumeWeightedAveragePrice,
+                float open,
+                float close,
+                float high,
+                float low,
+                std::chrono::milliseconds timestamp,
+                std::chrono::milliseconds window
+                ); 
+        ~MarketData();
+};
+
+#endif
