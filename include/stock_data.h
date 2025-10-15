@@ -1,27 +1,16 @@
 #ifndef STOCK_DATA_H
 #define STOCK_DATA_H
+
 #include <cstdint>
 #include <chrono>
 #include <string>
-#include <string>
 
+#include "market_data.h"
 
-
-class StockData {
+class StockData : public MarketData {
 
     private:
-        const uint_fast32_t tradeCount; //number of trades
-        const uint_fast32_t volume; //amount of asset exchanged
-        //average price for a period weighted by volume
-        const float volumeWeightedAveragePrice;
-        const float open; //value at start of window
-        const float close; //value at end of window
-        const float high; //highest value in window
-        const float low; //lowest value in window
-        const float average; //average price
-        //the unix time stamp marking the start of the window, in milliseconds
-        std::chrono::milliseconds timestamp;  
-        std::chrono::milliseconds window; //the size of the window in milliseconds
+
     public:
         StockData(
                 uint_fast32_t tradeCount, 
@@ -34,10 +23,8 @@ class StockData {
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
                 ); 
+
         ~StockData();
-
-
-
 };
 
 

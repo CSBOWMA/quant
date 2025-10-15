@@ -1,13 +1,13 @@
 #ifndef MARKET_DATA_H
 #define MARKET_DATA_H
+
 #include <cstdint>
 #include <chrono>
-#include <string>
 #include <string>
 
 class MarketData {
 
-    private:
+    protected:
         const uint_fast32_t tradeCount; //number of trades
         const uint_fast32_t volume; //amount of asset exchanged
         //average price for a period weighted by volume
@@ -22,6 +22,7 @@ class MarketData {
         std::chrono::milliseconds window; //the size of the window in milliseconds
                                           
     public:
+        MarketData() = delete;
         MarketData(
                 uint_fast32_t tradeCount, 
                 uint_fast32_t volume,
@@ -33,6 +34,7 @@ class MarketData {
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
                 ); 
+
         ~MarketData();
 };
 
