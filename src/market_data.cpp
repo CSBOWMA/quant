@@ -1,0 +1,75 @@
+#include "market_data.h"
+
+#include <iostream>
+#include <chrono>
+#include <sstream>
+#include <iomanip>
+
+MarketData::MarketData(
+        uint_fast32_t tradeCount, 
+        uint_fast32_t volume,
+        float volumeWeightedAveragePrice,
+        float open,
+        float close,
+        float high,
+        float low,
+        std::chrono::milliseconds timestamp,
+        std::chrono::milliseconds window
+        ) :
+        tradeCount(tradeCount), 
+        volume(volume),
+        volumeWeightedAveragePrice(volumeWeightedAveragePrice),
+        open(open),
+        close(close),
+        high(high),
+        low(low),
+        average(averagePrice()),
+        timestamp(timestamp),
+        window(window)
+            {
+
+}
+
+MarketData::~MarketData() {};
+
+float MarketData::averagePrice() {
+    return (close+high+low)/3;  
+}
+
+
+std::string MarketData::millisToDateString(std::chrono::milliseconds ms) {
+    //Convert milliseconds to a time_point
+    auto tp = std::chrono::system_clock::time_point(ms);
+    
+    //Convert to time_t for standard time formatting
+    auto time_t_val = std::chrono::system_clock::to_time_t(tp);
+    
+    //Get broken-down time (use gmtime for UTC or localtime for local time)
+    std::tm tm = *std::gmtime(&time_t_val);
+    
+    //Extract the milliseconds component
+    auto millis = ms.count() % 1000;
+    
+    //Format the string
+    std::ostringstream oss;
+    oss << std::put_time(&tm, "%Y-%m-%d %H:%M:%S");
+    oss << '.' << std::setfill('0') << std::setw(3) << millis;
+    
+    return oss.str();
+}
+
+void MarketData::print() {
+
+    std::cout 
+        << "Trade Count: "                   << this->tradeCount << '\n'
+        << "Volume: "                        << this->volume << '\n'
+        << "Volume Weighted Average Price: " << this->volumeWeightedAveragePrice << '\n'
+        << "Open: "                          << this->open << '\n'
+        << "Close: "                         << this->close << '\n'
+        << "High: "                          << this->high << '\n'
+        << "Low: "                           << this->low << '\n'
+        << "Average: "                       << this->average << '\n'
+        << "Timestamp: "                     << millisToDateString(timestamp) << '\n'
+        << "Window: "                        << millisToDateString(window) << '\n'
+        << std::flush;
+}

@@ -18,9 +18,12 @@ class MarketData {
         const float low; //lowest value in window
         const float average; //average price
         //the unix time stamp marking the start of the window, in milliseconds
-        std::chrono::milliseconds timestamp;  
-        std::chrono::milliseconds window; //the size of the window in milliseconds
+        const std::chrono::milliseconds timestamp;  
+        const std::chrono::milliseconds window; //the size of the window in milliseconds
                                           
+        float averagePrice();
+        std::string millisToDateString(std::chrono::milliseconds ms);
+
     public:
         MarketData() = delete;
         MarketData(
@@ -33,9 +36,10 @@ class MarketData {
                 float low,
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
-                ); 
-
+                );
         ~MarketData();
+
+        void print();
 };
 
 #endif
