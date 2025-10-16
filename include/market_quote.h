@@ -1,11 +1,11 @@
-#ifndef MARKET_DATA_H
-#define MARKET_DATA_H
+#ifndef MARKET_QUOTE_H
+#define MARKET_QUOTE_H
 
 #include <cstdint>
 #include <chrono>
 #include <string>
 
-class MarketData {
+class MarketQuote {
 
     protected:
         const uint_fast32_t tradeCount; //number of trades
@@ -21,7 +21,7 @@ class MarketData {
         const std::chrono::milliseconds timestamp;  
         const std::chrono::milliseconds window; //the size of the window in milliseconds
                                           
-        MarketData(
+        MarketQuote(
                 uint_fast32_t tradeCount, 
                 uint_fast32_t volume,
                 float volumeWeightedAveragePrice,
@@ -37,8 +37,8 @@ class MarketData {
         std::string millisToDateString(std::chrono::milliseconds ms);
 
     public:
-        MarketData() = delete;
-        virtual ~MarketData() = 0;
+        MarketQuote() = delete;
+        virtual ~MarketQuote() = 0;
 
         void print(int indent = 0);
 };

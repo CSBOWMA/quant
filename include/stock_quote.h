@@ -1,7 +1,18 @@
-#include "option_data.h"
+#ifndef STOCK_QUOTE_H
+#define STOCK_QUOTE_H
 
+#include <cstdint>
+#include <chrono>
+#include <string>
 
-OptionData::OptionData(
+#include "market_quote.h"
+
+class StockQuote : public MarketQuote {
+
+    private:
+
+    public:
+        StockQuote(
                 uint_fast32_t tradeCount, 
                 uint_fast32_t volume,
                 float volumeWeightedAveragePrice,
@@ -11,8 +22,12 @@ OptionData::OptionData(
                 float low,
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
-                ) : MarketData(tradeCount, volume, volumeWeightedAveragePrice, open, close, high, low, timestamp, window) {}
+                ); 
 
-void OptionData::print(int indent) {
-    MarketData::print(indent);
-}
+        ~StockQuote();
+        void print(int index = 0);
+};
+
+
+
+#endif

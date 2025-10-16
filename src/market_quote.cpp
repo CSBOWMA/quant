@@ -1,4 +1,4 @@
-#include "market_data.h"
+#include "market_quote.h"
 
 #include <iostream>
 #include <iomanip>
@@ -6,7 +6,7 @@
 #include <sstream>
 #include <iomanip>
 
-MarketData::MarketData(
+MarketQuote::MarketQuote(
         uint_fast32_t tradeCount, 
         uint_fast32_t volume,
         float volumeWeightedAveragePrice,
@@ -28,14 +28,14 @@ MarketData::MarketData(
         timestamp(timestamp),
         window(window) {}
 
-MarketData::~MarketData() {};
+MarketQuote::~MarketQuote() {};
 
-float MarketData::averagePrice() const {
+float MarketQuote::averagePrice() const {
     return (close+high+low)/3;  
 }
 
 
-std::string MarketData::millisToDateString(std::chrono::milliseconds ms) {
+std::string MarketQuote::millisToDateString(std::chrono::milliseconds ms) {
     //Convert milliseconds to a time_point
     auto tp = std::chrono::system_clock::time_point(ms);
     
@@ -56,7 +56,7 @@ std::string MarketData::millisToDateString(std::chrono::milliseconds ms) {
     return oss.str();
 }
 
-void MarketData::print(int indent) {
+void MarketQuote::print(int indent) {
 
     
     std::string indStr(indent, ' ');

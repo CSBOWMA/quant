@@ -1,8 +1,8 @@
 #Collect all source files
 set(SOURCES
-    market_data.cpp
-    option_data.cpp
-    stock_data.cpp
+    market_quote.cpp
+    option_quote.cpp
+    stock_quote.cpp
 )
 
 add_library(quant_engine ${SOURCES})
