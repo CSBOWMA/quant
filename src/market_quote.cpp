@@ -28,6 +28,18 @@ MarketQuote::MarketQuote(
         timestamp(timestamp),
         window(window) {}
 
+MarketQuote::MarketQuote(MarketQuote &marketQuote) :  
+        tradeCount(marketQuote.tradeCount), 
+        volume(marketQuote.volume),
+        volumeWeightedAveragePrice(marketQuote.volumeWeightedAveragePrice),
+        open(marketQuote.open),
+        close(marketQuote.close),
+        high(marketQuote.high),
+        low(marketQuote.low),
+        average(marketQuote.averagePrice()),
+        timestamp(marketQuote.timestamp),
+        window(marketQuote.window) {}
+
 MarketQuote::~MarketQuote() {};
 
 float MarketQuote::averagePrice() const {

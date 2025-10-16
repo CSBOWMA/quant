@@ -32,6 +32,7 @@ class MarketQuote {
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
                 );
+        MarketQuote(MarketQuote &marketQuote);
 
         float averagePrice() const;
         std::string millisToDateString(std::chrono::milliseconds ms);
