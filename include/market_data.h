@@ -39,7 +39,7 @@ class MarketData {
                 );
         ~MarketData();
 
-        void print();
+        void print(int indent = 0);
 };
 
 #endif

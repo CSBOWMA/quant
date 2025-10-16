@@ -1,0 +1,2 @@
+add_executable(market_data market_data_example.cpp)
+target_link_libraries(market_data quant_engine)

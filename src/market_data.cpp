@@ -1,6 +1,7 @@
 #include "market_data.h"
 
 #include <iostream>
+#include <iomanip>
 #include <chrono>
 #include <sstream>
 #include <iomanip>
@@ -58,18 +59,28 @@ std::string MarketData::millisToDateString(std::chrono::milliseconds ms) {
     return oss.str();
 }
 
-void MarketData::print() {
+void MarketData::print(int indent) {
 
-    std::cout 
-        << "Trade Count: "                   << this->tradeCount << '\n'
-        << "Volume: "                        << this->volume << '\n'
-        << "Volume Weighted Average Price: " << this->volumeWeightedAveragePrice << '\n'
-        << "Open: "                          << this->open << '\n'
-        << "Close: "                         << this->close << '\n'
-        << "High: "                          << this->high << '\n'
-        << "Low: "                           << this->low << '\n'
-        << "Average: "                       << this->average << '\n'
-        << "Timestamp: "                     << millisToDateString(timestamp) << '\n'
-        << "Window: "                        << millisToDateString(window) << '\n'
+    
+    std::string indStr(indent, ' ');
+    std::streamsize originalPrecision = std::cout.precision();
+    std::ios::fmtflags originalFlags = std::cout.flags();
+
+    std::cout
+        << std::setprecision(2)
+        << std::fixed
+        << indStr << "Trade Count: "                    << this->tradeCount << '\n'
+        << indStr << "Volume: "                         << this->volume << '\n'
+        << indStr << "Volume Weighted Average Price: $" << this->volumeWeightedAveragePrice << '\n'
+        << indStr << "Open: $"                          << this->open << '\n'
+        << indStr << "Close: $"                         << this->close << '\n'
+        << indStr << "High: $"                          << this->high << '\n'
+        << indStr << "Low: $"                           << this->low << '\n'
+        << indStr << "Average: $"                       << this->average << '\n'
+        << indStr << "Timestamp: "                      << millisToDateString(timestamp) << '\n'
+        << indStr << "Window: "                         << millisToDateString(window) << '\n'
         << std::flush;
+
+    std::cout << std::setprecision(originalPrecision);
+    std::cout.flags(originalFlags);
 }
