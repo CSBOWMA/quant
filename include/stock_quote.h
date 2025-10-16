@@ -23,8 +23,9 @@ class StockQuote : public MarketQuote {
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
                 ); 
+        StockQuote(StockQuote &StockQuote);
 
-        ~StockQuote();
+        ~StockQuote() = default;
         void print(int index = 0);
 };
 

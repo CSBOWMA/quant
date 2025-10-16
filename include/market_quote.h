@@ -42,6 +42,7 @@ class MarketQuote {
         virtual ~MarketQuote() = 0;
 
         void print(int indent = 0);
+
 };
 
 #endif
