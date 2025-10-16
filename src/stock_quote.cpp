@@ -12,7 +12,17 @@ StockQuote::StockQuote(
                 std::chrono::milliseconds window
                 ) : MarketQuote(tradeCount, volume, volumeWeightedAveragePrice, open, close, high, low, timestamp, window) {}
 
-StockQuote::~StockQuote() {}
+StockQuote::StockQuote(StockQuote &StockQuote): MarketQuote(
+        StockQuote.tradeCount,
+        StockQuote.volume,
+        StockQuote.volumeWeightedAveragePrice,
+        StockQuote.open,
+        StockQuote.close,
+        StockQuote.high,
+        StockQuote.low,
+        StockQuote.timestamp,
+        StockQuote.window
+        ) {}
 
 void StockQuote::print(int indent) {
     MarketQuote::print(indent);

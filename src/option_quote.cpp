@@ -13,8 +13,6 @@ OptionQuote::OptionQuote(
                 std::chrono::milliseconds window
                 ) : MarketQuote(tradeCount, volume, volumeWeightedAveragePrice, open, close, high, low, timestamp, window) {}
 
-OptionQuote::~OptionQuote() {}
-
 void OptionQuote::print(int indent) {
     MarketQuote::print(indent);
 }
