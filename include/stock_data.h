@@ -25,6 +25,7 @@ class StockData : public MarketData {
                 ); 
 
         ~StockData();
+        void print(int index = 0);
 };
 
 

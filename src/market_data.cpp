@@ -26,14 +26,11 @@ MarketData::MarketData(
         low(low),
         average(averagePrice()),
         timestamp(timestamp),
-        window(window)
-            {
-
-}
+        window(window) {}
 
 MarketData::~MarketData() {};
 
-float MarketData::averagePrice() {
+float MarketData::averagePrice() const {
     return (close+high+low)/3;  
 }
 

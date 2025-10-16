@@ -24,6 +24,7 @@ class OptionData : public MarketData {
                 std::chrono::milliseconds window
                 ); 
         ~OptionData();
+        void print(int indent = 0);
 };
 
 #endif
