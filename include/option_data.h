@@ -3,11 +3,7 @@
 
 #include "market_data.h"
 #include "option_quote.h"
-
-enum class OptionType {
-    CALL,
-    PUT
-};
+#include "option_type.h"
 
 class OptionData : public MarketData {
 
