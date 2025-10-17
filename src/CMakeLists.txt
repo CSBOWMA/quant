@@ -3,6 +3,9 @@ set(SOURCES
     market_quote.cpp
     option_quote.cpp
     stock_quote.cpp
+    market_data.cpp
+    option_data.cpp
+    stock_data.cpp
 )
 
 add_library(quant_engine ${SOURCES})
