@@ -3,3 +3,6 @@ target_link_libraries(market_quote quant_engine)
 
 add_executable(market_data market_data_example.cpp)
 target_link_libraries(market_data quant_engine)
+
+add_executable(market_aggregate market_aggregate_example.cpp)
+target_link_libraries(market_aggregate quant_engine)

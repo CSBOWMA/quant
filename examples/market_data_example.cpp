@@ -1,6 +1,3 @@
-#include <chrono>
-
-#include <memory>
 #include "option_data.h"
 #include "stock_data.h"
 
