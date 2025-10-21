@@ -9,7 +9,6 @@
 #include <iomanip>
 #include <sstream>
 
-
 OptionData::OptionData(std::string ticker, std::unique_ptr<OptionQuote> optionQuote) : 
     expiration(expirationFromTicker(ticker)), 
     strikePrice(strikePriceFromTicker(ticker)),
@@ -175,15 +174,13 @@ void OptionData::print(int indent) {
             optionTypeString = "Put";
     }
 
-
-
     std::cout
         << std::setprecision(2)
         << std::fixed
-        << "Ticker: " << ticker << '\n'
-        << "Option Type: " << optionTypeString << '\n' 
-        << "Strike Price: " << strikePrice << '\n'
-        << "expiration Date: " << millisToDateString(expiration) << '\n';
+        << indStr << "Ticker: " << ticker << '\n'
+        << indStr << "Option Type: " << optionTypeString << '\n' 
+        << indStr << "Strike Price: " << strikePrice << '\n'
+        << indStr << "expiration Date: " << millisToDateString(expiration) << '\n';
 
     std::cout << std::setprecision(originalPrecision);
     std::cout.flags(originalFlags);

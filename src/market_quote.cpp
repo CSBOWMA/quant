@@ -6,6 +6,8 @@
 #include <sstream>
 #include <iomanip>
 
+#include "option_utils.h"
+
 MarketQuote::MarketQuote(
         uint_fast32_t tradeCount, 
         uint_fast32_t volume,
@@ -28,7 +30,7 @@ MarketQuote::MarketQuote(
         timestamp(timestamp),
         window(window) {}
 
-MarketQuote::MarketQuote(MarketQuote &marketQuote) :  
+MarketQuote::MarketQuote(const MarketQuote &marketQuote) :  
         tradeCount(marketQuote.tradeCount), 
         volume(marketQuote.volume),
         volumeWeightedAveragePrice(marketQuote.volumeWeightedAveragePrice),
@@ -36,9 +38,23 @@ MarketQuote::MarketQuote(MarketQuote &marketQuote) :
         close(marketQuote.close),
         high(marketQuote.high),
         low(marketQuote.low),
-        average(marketQuote.averagePrice()),
+        average(marketQuote.average),  // Use the member, not recalculate
         timestamp(marketQuote.timestamp),
         window(marketQuote.window) {}
+
+// Add move constructor
+MarketQuote::MarketQuote(MarketQuote &&marketQuote) noexcept :  
+        tradeCount(std::move(marketQuote.tradeCount)), 
+        volume(std::move(marketQuote.volume)),
+        volumeWeightedAveragePrice(std::move(marketQuote.volumeWeightedAveragePrice)),
+        open(std::move(marketQuote.open)),
+        close(std::move(marketQuote.close)),
+        high(std::move(marketQuote.high)),
+        low(std::move(marketQuote.low)),
+        average(std::move(marketQuote.average)),
+        timestamp(std::move(marketQuote.timestamp)),
+        window(std::move(marketQuote.window)) {}
+
 
 MarketQuote::~MarketQuote() {};
 
@@ -46,27 +62,16 @@ float MarketQuote::averagePrice() const {
     return (close+high+low)/3;  
 }
 
-
-std::string MarketQuote::millisToDateString(std::chrono::milliseconds ms) {
-    //Convert milliseconds to a time_point
-    auto tp = std::chrono::system_clock::time_point(ms);
-    
-    //Convert to time_t for standard time formatting
-    auto time_t_val = std::chrono::system_clock::to_time_t(tp);
-    
-    //Get broken-down time (use gmtime for UTC or localtime for local time)
-    std::tm tm = *std::gmtime(&time_t_val);
-    
-    //Extract the milliseconds component
-    auto millis = ms.count() % 1000;
-    
-    //Format the string
-    std::ostringstream oss;
-    oss << std::put_time(&tm, "%Y-%m-%d %H:%M:%S");
-    oss << '.' << std::setfill('0') << std::setw(3) << millis;
-    
-    return oss.str();
-}
+uint_fast32_t MarketQuote::getTradeCount() const {return tradeCount;}
+uint_fast32_t MarketQuote::getVolume() const {return volume;}
+float MarketQuote::getVolumeWeightedAveragePrice() const {return volumeWeightedAveragePrice;}
+float MarketQuote::getOpen() const {return open;}
+float MarketQuote::getClose() const {return close;}
+float MarketQuote::getHigh() const {return high;}
+float MarketQuote::getLow() const {return low;}         
+float MarketQuote::getAverage() const {return average;}
+std::chrono::milliseconds MarketQuote::getTimestamp() const {return timestamp;}  
+std::chrono::milliseconds MarketQuote::getWindow() const {return window;}
 
 void MarketQuote::print(int indent) {
 
@@ -86,8 +91,8 @@ void MarketQuote::print(int indent) {
         << indStr << "High: $"                          << this->high << '\n'
         << indStr << "Low: $"                           << this->low << '\n'
         << indStr << "Average: $"                       << this->average << '\n'
-        << indStr << "Timestamp: "                      << millisToDateString(timestamp) << '\n'
-        << indStr << "Window: "                         << millisToDateString(window) << '\n'
+        << indStr << "Timestamp: "                      << OptionUtils::millisToDateString(timestamp) << '\n'
+        << indStr << "Window: "                         << OptionUtils::millisToDateString(window) << '\n'
         << std::flush;
 
     std::cout << std::setprecision(originalPrecision);

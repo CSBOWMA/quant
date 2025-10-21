@@ -32,12 +32,22 @@ class MarketQuote {
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
                 );
-        MarketQuote(MarketQuote &marketQuote);
-
-        float averagePrice() const;
-        std::string millisToDateString(std::chrono::milliseconds ms);
+    MarketQuote(const MarketQuote &marketQuote); 
+    MarketQuote(MarketQuote &&marketQuote) noexcept;       MarketQuote(MarketQuote &marketQuote);
 
     public:
+        uint_fast32_t getTradeCount() const;
+        uint_fast32_t getVolume() const;
+        float getVolumeWeightedAveragePrice() const;
+        float getOpen() const; 
+        float getClose() const;
+        float averagePrice() const;
+        float getHigh() const;    
+        float getLow() const;         
+        float getAverage() const;
+        std::chrono::milliseconds getTimestamp() const;  
+        std::chrono::milliseconds getWindow() const;
+
         MarketQuote() = delete;
         virtual ~MarketQuote() = 0;
 

@@ -23,6 +23,8 @@ class OptionQuote : public MarketQuote {
                 std::chrono::milliseconds timestamp,
                 std::chrono::milliseconds window
                 ); 
+        OptionQuote(const OptionQuote &optionQuote);
+        OptionQuote(OptionQuote &&optionQuote) noexcept = default;  // Add this
         ~OptionQuote() = default;
         void print(int indent = 0);
 };

@@ -14,7 +14,7 @@ class MarketAggregate {
     std::string ticker; 
     std::unique_ptr<std::vector<MarketQuote>> marketQuotes; 
 
-    MarketAggregate(std::string ticker, std::unique_ptr<std::vector<MarketQuote>> marketQuote);
+    MarketAggregate(std::string ticker, std::unique_ptr<std::vector<MarketQuote>> marketQuotes);
 
     void virtual print(int indent) = 0;
     public:

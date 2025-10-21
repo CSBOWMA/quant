@@ -4,8 +4,8 @@ MarketAggregate::MarketAggregate(
             std::string ticker, 
             std::unique_ptr<std::vector<MarketQuote>> marketQuotes) :
                 ticker(ticker), 
-                marketQuotes(std::move(marketQuotes)
-                ){}
+                marketQuotes(std::move(marketQuotes))
+                {}
 
 MarketAggregate::~MarketAggregate() = default;
 

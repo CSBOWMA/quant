@@ -1,7 +1,5 @@
 #include "stock_data.h"
 
-#include <memory>
-#include <string>
 #include <iostream>
 #include <iomanip>
 
@@ -37,8 +35,14 @@ StockData::StockData(
             ) {}
 
 void StockData::print(int indent) {
-    std::cout 
-        << "ticker: " << ticker << '\n'
-        ; 
+
+    
+    std::string indStr(indent, ' ');
+    std::streamsize originalPrecision = std::cout.precision();
+    std::ios::fmtflags originalFlags = std::cout.flags();
+
+    std::cout
+      << indStr << "Ticker: " << ticker << '\n'
+      ;
     marketQuote->print(indent+2);
 }
